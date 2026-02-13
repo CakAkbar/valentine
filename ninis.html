@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Valentine Akbar · Surat Hanya di Halaman 2</title>
+  <!-- Bootstrap 5 Pink -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(145deg, #ffd1dc 0%, #ffe4ec 100%);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+    
+    h1, h2, h3, .romantic {
+      font-family: 'Dancing Script', cursive;
+    }
+    
+    /* AUDIO SEMBUNYI */
+    audio {
+      display: none;
+    }
+    
+    /* TOMBOL LANJUT */
+    .btn-next {
+      background: #ff8da1;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      font-family: 'Dancing Script', cursive;
+      padding: 15px 50px;
+      border-radius: 60px;
+      box-shadow: 0 12px 0 #b3707a, 0 15px 30px rgba(255, 80, 120, 0.4);
+      transition: 0.2s;
+      border: 4px solid white;
+      margin-top: 40px;
+      position: relative;
+      z-index: 100;
+    }
+    
+    .btn-next:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 0 #9e4d5a, 0 20px 40px rgba(255, 80, 120, 0.5);
+      background: #ff7588;
+    }
+    
+    .btn-next i {
+      margin: 0 10px;
+    }
+    
+    /* LOVE RAIN + BALON */
+    .love-rain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+    }
+    
+    .love {
+      position: absolute;
+      font-size: 1.8rem;
+      color: #ff6b8b;
+      animation: fall 8s linear infinite;
+    }
+    
+    @keyframes fall {
+      0% { top: -10%; opacity: 1; transform: rotate(0); }
+      100% { top: 110%; opacity: 0; transform: rotate(360deg); }
+    }
+    
+    .floating-balloon {
+      position: fixed;
+      bottom: -15%;
+      font-size: 2.8rem;
+      opacity: 0.6;
+      animation: flyUp 18s linear infinite;
+      pointer-events: none;
+      z-index: 999;
+    }
+    
+    @keyframes flyUp {
+      0% { bottom: -15%; opacity: 0.5; transform: translateX(0); }
+      100% { bottom: 110%; opacity: 0; transform: translateX(80px); }
+    }
+    
+    /* HALAMAN 1-5 */
+    .page {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      padding: 40px 20px;
+      animation: fadeInPage 0.8s ease;
+    }
+    
+    @keyframes fadeInPage {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    /* HALAMAN 1: FOTO */
+    .foto-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 35px;
+      margin-top: 30px;
+    }
+    
+    .foto-item {
+      position: relative;
+      width: 220px;
+      height: 250px;
+    }
+    
+    .foto-oval {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      border: 8px solid #ffb6c1;
+      box-shadow: 0 20px 30px #ff99aa;
+      transition: all 0.5s;
+      animation: floatFoto 6s infinite ease-in-out;
+    }
+    
+    @keyframes floatFoto {
+      0% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+      100% { transform: translateY(0) rotate(0); }
+    }
+    
+    .foto-oval:hover {
+      transform: scale(1.08) rotate(5deg);
+      border-color: #ff6b8b;
+    }
+    
+    /* ===== HALAMAN 2: AMPLOP DENGAN FLAP ===== */
+    .envelope-container {
+      perspective: 1200px;
+      margin: 30px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .envelope-wrapper {
+      position: relative;
+      width: 340px;
+      height: 250px;
+      margin: 0 auto;
+      cursor: pointer;
+      transform-style: preserve-3d;
+    }
+    
+    .envelope {
+      background: #ffa7b9;
+      width: 100%;
+      height: 100%;
+      border-radius: 0 0 30px 30px;
+      position: relative;
+      box-shadow: 0 18px 0 #d47e8f, 0 30px 40px rgba(200, 100, 120, 0.4);
+    }
+    
+    .envelope:before {
+      content: "❤️";
+      position: absolute;
+      top: -45px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 70px;
+      color: #ff4d6d;
+      text-shadow: 0 8px 15px #ff9eb5;
+      z-index: 20;
+      animation: heartbeat 1.5s infinite;
+    }
+    
+    @keyframes heartbeat {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.15); }
+    }
+    
+    .flap {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #ffc2cd;
+      clip-path: polygon(0 0, 100% 0, 50% 48%);
+      top: 0;
+      border-radius: 30px 30px 0 0;
+      transform-origin: top;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 30;
+    }
+    
+    .envelope-wrapper.open .flap {
+      transform: rotateX(180deg);
+    }
+    
+    /* SURAT DI DALAM AMPLOP - TIDAK KELIATAN */
+    .letter-inside {
+      position: absolute;
+      width: 88%;
+      height: 78%;
+      bottom: 12px;
+      left: 6%;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    
+    /* SURAT TERBANG - KHUSUS HALAMAN 2 */
+    .floating-letter {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: #fff9f0;
+      width: 320px;
+      max-width: 85vw;
+      padding: 30px 25px;
+      border-radius: 30px 10px 30px 10px;
+      border: 12px solid #ffb7c5;
+      box-shadow: 0 30px 50px rgba(255, 80, 120, 0.5);
+      z-index: 9999;
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+      color: #b3404a;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      visibility: hidden;
+    }
+    
+    .floating-letter.show {
+      transform: translate(-50%, -50%) scale(1);
+      visibility: visible;
+    }
+    
+    .floating-letter h2 {
+      font-size: 2.2rem;
+      color: #b3404a;
+    }
+    
+    .floating-letter p {
+      font-size: 1.8rem;
+      line-height: 1.4;
+    }
+    
+    /* HALAMAN 3: GAME */
+    .game-area {
+      background: rgba(255, 220, 230, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 80px 20px 80px 20px;
+      padding: 40px;
+      box-shadow: 0 20px 40px #ffa5b9;
+      border: 3px solid white;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .heart-super {
+      font-size: 6rem;
+      cursor: pointer;
+      transition: 0.1s;
+      display: inline-block;
+      animation: heartPop 2s infinite;
+    }
+    
+    @keyframes heartPop {
+      0%, 100% { transform: scale(1); text-shadow: 0 0 20px #ff4d6d; }
+      50% { transform: scale(1.2); text-shadow: 0 0 50px #ff1e4d; }
+    }
+    
+    .love-counter-box {
+      background: white;
+      padding: 20px;
+      border-radius: 60px;
+      box-shadow: inset 0 0 20px #ffb6c1;
+    }
+    
+    #loveCount {
+      font-size: 4rem;
+      color: #ff3b5c;
+    }
+    
+    #gameMessage {
+      font-size: 1.8rem;
+      min-height: 80px;
+    }
+    
+    /* HALAMAN 4: PAPAN PESAN */
+    .message-board {
+      background: #ffe9e9;
+      background-image: repeating-linear-gradient(45deg, rgba(255,182,193,0.2) 0px, rgba(255,182,193,0.2) 10px, transparent 10px, transparent 20px);
+      border: 20px solid #d48c9c;
+      border-radius: 60px 60px 30px 30px;
+      padding: 40px;
+      box-shadow: 0 30px 0 #b3707a, 0 40px 60px rgba(0,0,0,0.2);
+      position: relative;
+      margin: 30px auto;
+      max-width: 700px;
+      transform: rotate(-1deg);
+      animation: boardFloat 5s infinite ease-in-out;
+    }
+    
+    @keyframes boardFloat {
+      0%, 100% { transform: rotate(-1deg) translateY(0); }
+      50% { transform: rotate(1deg) translateY(-10px); }
+    }
+    
+    .message-board:before {
+      content: "💌";
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 60px;
+      text-shadow: 0 10px 20px #ff6b8b;
+    }
+    
+    .board-content {
+      background: #fff5f7;
+      border-radius: 40px;
+      padding: 40px;
+      border: 8px solid white;
+    }
+    
+    .akbar-signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      color: #b3404a;
+      text-shadow: 2px 2px 0 #ffc0cb;
+    }
+    
+    .love-note {
+      background: #ffd9e2;
+      border-radius: 30px;
+      padding: 20px;
+      margin: 20px 0;
+      border-left: 15px solid #ff8da1;
+      font-size: 1.8rem;
+    }
+    
+    /* HALAMAN 5: TOMBOL IYA/TIDAK */
+    .question-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 70vh;
+    }
+    
+    .btn-yes, .btn-no {
+      font-size: 2.2rem;
+      padding: 20px 60px;
+      border-radius: 80px;
+      border: none;
+      font-family: 'Dancing Script', cursive;
+      transition: all 0.3s ease;
+      margin: 20px;
+      border: 6px solid white;
+      box-shadow: 0 15px 0 rgba(0,0,0,0.1);
+    }
+    
+    .btn-yes {
+      background: #ff6b8b;
+      color: white;
+      box-shadow: 0 15px 0 #b3404a;
+    }
+    
+    .btn-no {
+      background: #d9d9d9;
+      color: #555;
+      box-shadow: 0 15px 0 #999;
+      font-size: 1.8rem;
+    }
+    
+    .btn-yes:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 0 #8f2e3a;
+    }
+    
+    .btn-no:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 0 #6b6b6b;
+    }
+    
+    .confetti {
+      position: fixed;
+      width: 15px;
+      height: 15px;
+      background: #ffb6c1;
+      top: -20px;
+      animation: confettiFall 4s linear infinite;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    
+    @keyframes confettiFall {
+      0% { top: -10%; opacity: 1; transform: rotate(0); }
+      100% { top: 110%; opacity: 0; transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- AUDIO CUSTOM DARI AKBAR -->
+<audio id="myAudio" loop>
+  <source src="multo.mp3" type="audio/mp3">
+</audio>
+
+<!-- LOVE RAIN -->
+<div class="love-rain" id="loveRain"></div>
+
+<!-- BALON BETERBANGAN -->
+<div class="floating-balloon" style="left: 5%; animation-delay: 0s;">🎈❤️</div>
+<div class="floating-balloon" style="left: 20%; animation-delay: 3s;">🎈🌸</div>
+<div class="floating-balloon" style="left: 40%; animation-delay: 1.5s;">🎈💗</div>
+<div class="floating-balloon" style="left: 60%; animation-delay: 5s;">🎈💖</div>
+<div class="floating-balloon" style="left: 80%; animation-delay: 2s;">🎈🌹</div>
+<div class="floating-balloon" style="left: 90%; animation-delay: 6s;">🎈💕</div>
+
+<!-- SURAT TERBANG - HANYA MUNCUL DI HALAMAN 2 -->
+<div id="floatingLetter" class="floating-letter">
+  <i class="fas fa-heart" style="color: #ff6b8b; font-size: 3rem;"></i>
+  <h2 style="color: #b3404a;">Untuk Kamu,</h2>
+  <p style="font-size: 1.8rem; line-height: 1.4;">
+    "Dari Akbar: <br> Kamu adalah alasan <br> aku percaya cinta. <br> "
+  </p>
+  <i class="fas fa-envelope-open-text" style="color: #f57c92; font-size: 2.5rem;"></i>
+</div>
+
+<!-- ===== HALAMAN 1: FOTO ===== -->
+<div id="page1" class="page active">
+  <div class="container py-5">
+    <div class="text-center">
+      <h1 style="font-size: 5rem; color: #a5374b; text-shadow: 5px 5px 0 #ffe2e9;"> Akbar </h1>
+      <h2 style="font-size: 2.8rem; color: #8e4052; margin-bottom: 30px;">Untuk Valentine Spesial</h2>
+      <div class="d-flex justify-content-center gap-4 mb-5">
+        <i class="fas fa-heart" style="color: #ff4d6d; font-size: 3rem; animation: heartbeat 1s infinite;"></i>
+        <i class="fas fa-heart" style="color: #ff8c9e; font-size: 3.5rem; animation: heartbeat 1.2s infinite;"></i>
+        <i class="fas fa-heart" style="color: #ffb3c6; font-size: 3rem; animation: heartbeat 1.4s infinite;"></i>
+      </div>
+    </div>
+    
+    <div class="row justify-content-center">
+      <div class="col-12 text-center mb-4">
+        <h3 style="font-size: 3rem;" class="romantic">✨ Foto Cantik Kamu ✨</h3>
+      </div>
+    </div>
+    
+    <div class="foto-grid">
+      <!-- GANTI DENGAN FOTO ASLI -->
+      <div class="foto-item">
+        <img src="1.jpeg" alt="foto 1" class="foto-oval" onerror="this.src='https://via.placeholder.com/250x260/ffccd5/9e4a5e?text=💗+Cantik+💗';">
+      </div>
+      <div class="foto-item">
+        <img src="2.jpeg" alt="foto 2" class="foto-oval" onerror="this.src='https://via.placeholder.com/250x260/ffccd5/9e4a5e?text=🌸+Manis+🌸';">
+      </div>
+      <div class="foto-item">
+        <img src="3.jpeg" alt="foto 3" class="foto-oval" onerror="this.src='https://via.placeholder.com/250x260/ffccd5/9e4a5e?text=❤️+Sayang+❤️';">
+      </div>
+      <div class="foto-item">
+        <img src="4.jpeg" alt="foto 4" class="foto-oval" onerror="this.src='https://via.placeholder.com/250x260/ffccd5/9e4a5e?text=💖+Bahagia+💖';">
+      </div>
+    </div>
+    
+    <div class="text-center">
+      <button class="btn-next" onclick="nextPage(1); tryPlayAudio();">
+        <i class="fas fa-arrow-right"></i> Lanjut ke Surat Cinta <i class="fas fa-heart"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HALAMAN 2: AMPLOP SURAT ===== -->
+<div id="page2" class="page">
+  <div class="container py-5">
+    <div class="text-center mb-4">
+      <h1 style="font-size: 4.5rem; color: #a5374b; text-shadow: 4px 4px 0 #ffe2e9;">💌 Surat Untukmu</h1>
+      <p class="romantic" style="font-size: 2rem;">dari Akbar</p>
+    </div>
+    
+    <div class="envelope-container">
+      <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope(); tryPlayAudio();">
+        <div class="envelope">
+          <div class="flap"></div>
+          <div class="letter-inside"></div>
+        </div>
+      </div>
+      <p class="text-center mt-5 romantic" style="font-size: 1.8rem;">❤️ Klik amplopnya, suratnya akan terbang keluar! ❤️</p>
+    </div>
+    
+    <div class="text-center">
+      <button class="btn-next" onclick="nextPage(2); tryPlayAudio();">
+        <i class="fas fa-arrow-right"></i> Lanjut ke Game  <i class="fas fa-gamepad"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HALAMAN 3: GAME ===== -->
+<div id="page3" class="page">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <h1 style="font-size: 4rem; color: #a5374b;">🎮 Game Cinta 🎮</h1>
+      <p class="romantic" style="font-size: 2rem;">Kumpulkan love untuk hadiah spesial!</p>
+    </div>
+    
+    <div class="game-area">
+      <div class="text-center">
+        <div class="heart-super" id="clickHeart" onclick="collectLove(); tryPlayAudio();">
+          ❤️
+        </div>
+        
+        <div class="love-counter-box mt-4">
+          <span style="font-size: 2rem;">Love terkumpul</span>
+          <div id="loveCount">0</div>
+          <div id="gameMessage" class="romantic" style="color: #b3404a; margin-top: 15px;">
+            Klik hati sebanyak 10x!
+          </div>
+        </div>
+        
+        <div class="progress mt-4" style="height: 25px; border-radius: 50px; background: #ffe2e9;">
+          <div id="loveProgress" class="progress-bar bg-danger" style="width: 0%; border-radius: 50px; transition: 0.3s;"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center">
+      <button class="btn-next" onclick="nextPage(3); tryPlayAudio();">
+        <i class="fas fa-arrow-right"></i> Lanjut ke Papan Valentine <i class="fas fa-chalkboard"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HALAMAN 4: PAPAN PESAN ===== -->
+<div id="page4" class="page">
+  <div class="container py-5">
+    <div class="text-center mb-4">
+      <h1 style="font-size: 4.5rem; color: #a5374b; text-shadow: 4px 4px 0 #ffe2e9;">📋 Papan Cinta Akbar</h1>
+      <p class="romantic" style="font-size: 2rem;">pesan buat kamu</p>
+    </div>
+    
+    <div class="message-board">
+      <div class="board-content">
+        <div class="text-center">
+          <span style="font-size: 3rem;">💘</span>
+          <h2 class="akbar-signature mt-3">Untuk Bidadariku</h2>
+          <div class="love-note">
+            <i class="fas fa-quote-left" style="color: #ff6b8b;"></i>
+            "Makasih udah hadir di hidup ku. 
+            Kamu bikin dunia jadi lebih indah. 
+            semoga kamu selalu bahagia ya"
+            <i class="fas fa-quote-right" style="color: #ff6b8b;"></i>
+          </div>
+          
+          <div class="mt-4">
+            <p style="font-size: 2rem; color: #9e3d4f;" class="romantic">
+              Will you be my Valentine?  awok awok canda 
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center">
+      <button class="btn-next" onclick="nextPage(4); tryPlayAudio();">
+        <i class="fas fa-arrow-right"></i> Lanjut ke Pertanyaan <i class="fas fa-question-circle"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HALAMAN 5: TOMBOL IYA / TIDAK ===== -->
+<div id="page5" class="page">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <h1 style="font-size: 4.5rem; color: #a5374b; text-shadow: 4px 4px 0 #ffe2e9;"> Satu Pertanyaan </h1>
+      <p class="romantic" style="font-size: 2.5rem;">apakah kamu bahagia dengan aku</p>
+    </div>
+    
+    <div class="question-container">
+      <div class="text-center position-relative" style="width: 100%;">
+        <button id="yesBtn" class="btn-yes" onclick="sendWhatsApp(); tryPlayAudio();">
+          <i class="fas fa-heart"></i> IYA <i class="fas fa-heart"></i>
+        </button>
+        
+        <button id="noBtn" class="btn-no" onclick="enlargeYes(); tryPlayAudio();">
+          <i class="fas fa-times"></i> TIDAK
+        </button>
+        
+        <p id="noMessage" style="font-size: 1.8rem; color: #b3404a; margin-top: 40px; font-family: 'Dancing Script';">
+          Klik "TIDAK" kalau masih ragu
+        </p>
+      </div>
+    </div>
+    
+    <div class="text-center mt-5">
+      <button class="btn-next" onclick="resetToPage1(); tryPlayAudio();" style="background: #ffb3c6; box-shadow: 0 12px 0 #b3707a;">
+        <i class="fas fa-heart"></i> Ulang dari awal <i class="fas fa-heart"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // ========== GLOBAL ==========
+  let loveCollected = 0;
+  const MAX_LOVE = 10;
+  let envelopeOpened = false;
+  let letterTimeout = null;
+  
+  // ========== AUDIO ==========
+  function tryPlayAudio() {
+    var audio = document.getElementById('myAudio');
+    audio.volume = 0.4;
+    audio.play().catch(e => console.log('audio play butuh interaksi'));
+  }
+  
+  // ========== LOVE RAIN ==========
+  function createLove() {
+    const love = document.createElement('div');
+    love.classList.add('love');
+    love.innerHTML = '❤️';
+    love.style.left = Math.random() * 100 + '%';
+    love.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+    love.style.animationDuration = (Math.random() * 5 + 4) + 's';
+    document.querySelector('.love-rain').appendChild(love);
+    setTimeout(() => love.remove(), 7000);
+  }
+  setInterval(createLove, 300);
+
+  function nextPage(fromPage) {
+
+    hideLetter();
+    
+    if (fromPage === 1) {
+      document.getElementById('page1').classList.remove('active');
+      document.getElementById('page2').classList.add('active');
+      resetEnvelope();
+    } else if (fromPage === 2) {
+      document.getElementById('page2').classList.remove('active');
+      document.getElementById('page3').classList.add('active');
+    } else if (fromPage === 3) {
+      document.getElementById('page3').classList.remove('active');
+      document.getElementById('page4').classList.add('active');
+    } else if (fromPage === 4) {
+      document.getElementById('page4').classList.remove('active');
+      document.getElementById('page5').classList.add('active');
+      startConfetti();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  
+  function resetToPage1() {
+    // SURAT LANGSUNG DIHILANGKAN
+    hideLetter();
+    
+    document.getElementById('page5').classList.remove('active');
+    document.getElementById('page1').classList.add('active');
+    
+    // Reset tombol IYA
+    const yesBtn = document.getElementById('yesBtn');
+    yesBtn.style.fontSize = '2.2rem';
+    yesBtn.style.padding = '20px 60px';
+    yesBtn.style.width = 'auto';
+    yesBtn.style.height = 'auto';
+    yesBtn.style.transform = 'scale(1)';
+    document.getElementById('noMessage').innerHTML = 'Klik "TIDAK" kalau masih ragu, tapi tombol IYA akan membesar loh ❤️';
+    
+    // Reset game
+    loveCollected = 0;
+    document.getElementById('loveCount').innerText = '0';
+    document.getElementById('loveProgress').style.width = '0%';
+    document.getElementById('gameMessage').innerText = 'Klik hati sebanyak 10x!';
+    
+    // Reset amplop
+    resetEnvelope();
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  
+  // ========== FUNGSI AMPLOP ==========
+  function resetEnvelope() {
+    const wrap = document.getElementById('envelopeWrapper');
+    if (wrap) wrap.classList.remove('open');
+    envelopeOpened = false;
+    hideLetter();
+  }
+  
+  function hideLetter() {
+    // HILANGKAN SURAT TERBANG
+    const letter = document.getElementById('floatingLetter');
+    letter.classList.remove('show');
+    
+    // BATALKAN TIMEOUT SEBELUMNYA
+    if (letterTimeout) {
+      clearTimeout(letterTimeout);
+      letterTimeout = null;
+    }
+  }
+  
+  function openEnvelope() {
+    const wrap = document.getElementById('envelopeWrapper');
+    wrap.classList.add('open');
+    
+    // Hanya munculkan surat jika belum dibuka
+    if (!envelopeOpened) {
+      envelopeOpened = true;
+      
+      // HILANGKAN SURAT SEBELUMNYA (JAGA-JAGA)
+      hideLetter();
+      
+      // MUNCULKAN SURAT
+      const letter = document.getElementById('floatingLetter');
+      letter.classList.add('show');
+      
+      // SET TIMEOUT UNTUK MENGHILANGKAN SURAT
+      letterTimeout = setTimeout(() => {
+        letter.classList.remove('show');
+        letterTimeout = null;
+      }, 8000);
+    }
+  }
+  
+  // ========== GAME LOVE ==========
+  function collectLove() {
+    if (loveCollected < MAX_LOVE) {
+      loveCollected++;
+      document.getElementById('loveCount').innerText = loveCollected;
+      
+      let percent = (loveCollected / MAX_LOVE) * 100;
+      document.getElementById('loveProgress').style.width = percent + '%';
+      
+      const heart = document.getElementById('clickHeart');
+      heart.style.transform = 'scale(1.5)';
+      setTimeout(() => heart.style.transform = 'scale(1)', 150);
+      
+      let msg = '';
+      if (loveCollected === MAX_LOVE) {
+        msg = '🎉 SELAMAT! Kamu dapet peluk hangat dari Akbar! 🎉';
+        document.getElementById('gameMessage').style.fontSize = '1.6rem';
+        document.getElementById('gameMessage').style.color = '#ff1e4d';
+        for (let i = 0; i < 10; i++) setTimeout(createLove, i * 50);
+      } else {
+        msg = `💕 ${MAX_LOVE - loveCollected} love lagi dapet hadiah!`;
+      }
+      document.getElementById('gameMessage').innerText = msg;
+    }
+  }
+  
+  // ========== TOMBOL IYA/TIDAK ==========
+  function enlargeYes() {
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    
+    let currentFontSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+    let currentPadding = parseFloat(window.getComputedStyle(yesBtn).paddingLeft);
+    
+    yesBtn.style.fontSize = (currentFontSize * 1.25) + 'px';
+    yesBtn.style.paddingLeft = (currentPadding * 1.25) + 'px';
+    yesBtn.style.paddingRight = (currentPadding * 1.25) + 'px';
+    yesBtn.style.paddingTop = (currentPadding * 1.25) + 'px';
+    yesBtn.style.paddingBottom = (currentPadding * 1.25) + 'px';
+    
+    noBtn.style.transform = 'scale(0.9)';
+    setTimeout(() => noBtn.style.transform = 'scale(1)', 200);
+    
+    document.getElementById('noMessage').innerHTML = '😁 Ayo dong klik IYA! Tombol IYA makin gede!';
+    
+    if (currentFontSize > 70) {
+      yesBtn.style.width = '90%';
+      yesBtn.style.fontSize = '4rem';
+      document.getElementById('noMessage').innerHTML = '😍 Udah segede ini, masa masih klik TIDAK?';
+    }
+  }
+  
+  function sendWhatsApp() {
+    const phoneNumber = '6285607147641';
+    const message = encodeURIComponent('Selamat hari Valentine juga, Akbar! ❤️');
+    window.location.href = `https://wa.me/${phoneNumber}?text=${message}`;
+  }
+  
+  // ========== CONFETTI ==========
+  function startConfetti() {
+    for (let i = 0; i < 50; i++) {
+      createConfetti();
+    }
+  }
+  
+  function createConfetti() {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random() * 100 + '%';
+    confetti.style.background = `hsl(${Math.random() * 60 + 320}, 80%, 70%)`;
+    confetti.style.width = Math.random() * 15 + 5 + 'px';
+    confetti.style.height = confetti.style.width;
+    confetti.style.animationDelay = Math.random() * 3 + 's';
+    confetti.style.animationDuration = Math.random() * 3 + 3 + 's';
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 6000);
+  }
+  
+  // ========== INIT ==========
+  window.onload = function() {
+    // PASTIKAN SURAT TIDAK MUNCUL DI AWAL
+    hideLetter();
+    
+    resetEnvelope();
+    
+    loveCollected = 0;
+    document.getElementById('loveCount').innerText = '0';
+    document.getElementById('loveProgress').style.width = '0%';
+    document.getElementById('gameMessage').innerText = 'Klik hati sebanyak 10x!';
+    
+    document.getElementById('page1').classList.add('active');
+    document.getElementById('page2').classList.remove('active');
+    document.getElementById('page3').classList.remove('active');
+    document.getElementById('page4').classList.remove('active');
+    document.getElementById('page5').classList.remove('active');
+  };
+</script>
+
+<style>
+  /* SURAT DI DALAM AMPLOP - HILANG TOTAL */
+  .letter-inside {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    display: none !important;
+  }
+  
+  /* FLAP HARUS DI ATAS */
+  .flap {
+    z-index: 30 !important;
+  }
+  
+  /* SURAT TERBANG - HANYA MUNCUL DI HALAMAN 2 */
+  .floating-letter {
+    visibility: hidden;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.3s;
+  }
+  
+  .floating-letter.show {
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  
+  @keyframes letterFloat {
+    0%, 100% { transform: translate(-50%, -50%) scale(1) translateY(0); }
+    50% { transform: translate(-50%, -52%) scale(1.02) translateY(-8px); }
+  }
+  
+  .floating-letter.show {
+    animation: letterFloat 3s infinite ease-in-out;
+  }
+  
+  @media (max-width: 576px) {
+    .floating-letter {
+      width: 280px;
+      padding: 20px;
+    }
+    .floating-letter p {
+      font-size: 1.5rem;
+    }
+  }
+  
+  .progress-bar {
+    background: linear-gradient(90deg, #ff6b8b, #ffa5b9);
+  }
+</style>
+
+</body>
+</html>
